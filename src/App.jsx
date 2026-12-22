@@ -1,9 +1,8 @@
 import React, { useState } from "react";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
-import ProductPanel from "./components/ProductPanel";
-import UserChat from "./components/UserChat";
-import CheckoutForm from "./components/CheckoutForm";
-import ProductDetails from "./components/ProductDetails";
+import ProductPanel from "./components/ProductPanel.jsx";
+import CheckoutForm from "./components/CheckoutForm.jsx";
+import ProductDetails from "./components/ProductDetails.jsx";
 import CartContext from "./context/CartContext";
 import "./App.css";
 
@@ -19,7 +18,7 @@ function App() {
     <CartContext.Provider value={{ cartTotal, setCartTotal }}>
       <BrowserRouter>
         <div className="app-container">
-          <h1 className="app-title">My Stylish Shop</h1>
+          <h1 className="app-title">Stylish Shop</h1>
 
           <Routes>
             <Route path="/" element={<ProductPanel onAddToCart={addToCart} />} />
@@ -49,7 +48,6 @@ function App() {
 
           {showCheckout && <CheckoutForm onClose={() => setShowCheckout(false)} />}
 
-          <UserChat />
         </div>
       </BrowserRouter>
     </CartContext.Provider>
